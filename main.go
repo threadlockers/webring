@@ -68,20 +68,14 @@ func buildMembers(entries []WebringEntry) string {
 		name := html.EscapeString(e.Name)
 		search := html.EscapeString(strings.ToLower(e.Name + " " + e.Url + " " + e.Gh))
 		b.WriteString(`<li data-name="` + name + `" data-search="` + search + `">`)
-		b.WriteString(`<a href="` + html.EscapeString(e.Url) + `">` + name + `</a>`)
-		b.WriteString(` <span class="member-details">— ` + html.EscapeString(host(e.Url)))
-		if e.Gh != "" {
-			b.WriteString(` · <a href="https://github.com/` + html.EscapeString(url.PathEscape(e.Gh)))
-			b.WriteString(`" aria-label="` + name + ` on GitHub">GitHub</a>`)
-		}
-		b.WriteString("</span></li>\n")
+		b.WriteString(`<a href="` + html.EscapeString(e.Url) + `">` + html.EscapeString(host(e.Url)) + `</a></li>` + "\n")
 	}
 	return b.String()
 }
 
 func renderIndex(members []WebringEntry) []byte {
 	out := strings.Replace(string(indexHTML), "<!--MEMBERS-->", buildMembers(members), 1)
-	out = strings.Replace(out, "<!--COUNT-->", fmt.Sprintf("%d members", len(members)), 1)
+	out = strings.Replace(out, "<!--COUNT-->", fmt.Sprintf("%d sites", len(members)), 1)
 	return []byte(out)
 }
 

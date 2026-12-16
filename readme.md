@@ -6,9 +6,17 @@ apply via mailing to join[at]threadlocked.xyz <3
 
 ## how to join the webring?
 
+The ring lists website domains represented in the
+[community blogroll](https://threadlocked.xyz/blogroll/). Use one entry per site,
+link to its homepage, and combine addresses that redirect to the same site.
+Tweet links, Hacker News discussions, Codeberg files, and LessWrong posts do not
+add those shared platforms to the ring. Keep all sites in one shuffle with equal
+priority.
+
 pull requests are restricted to users with write access only - please ping the admins in the [#webring](https://discord.com/channels/1463893045731921934/1510847098738704494) channel of the discord server to get yourself added into the webring. 
 
-append your entry to [`webring.json`](./webring.json) and open a pr:
+Once your work is in the blogroll, append your site's entry to
+[`webring.json`](./webring.json) and open a pr:
 
 ```json
 {
@@ -81,7 +89,8 @@ webring badges are served from `assets/`.
 
 The directory works without JavaScript. With JavaScript, it shuffles all members
 equally in one list and searches names, website URLs, and GitHub usernames.
+Links display the site's domain. A homepage path is allowed when the domain root
+does not serve the site (for example, Mooofin's `/portfolio/index.html`).
 Previous and next links always follow the order in `webring.json`; the display
 shuffle does not change the ring.
-
 

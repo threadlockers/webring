@@ -54,7 +54,6 @@ input::placeholder { color: #666; opacity: 1; }
 .search-status:empty { display: none; }
 .member-list { padding-left: 1.25em; }
 .member-list li { margin-bottom: .65em; }
-.member-details { color: #666; font-size: .9em; overflow-wrap: anywhere; }
 .post-list article { margin: 2em 0; }
 .post-list h2 { margin-bottom: .25em; }
 .post-list .article-date { margin-top: 0; }

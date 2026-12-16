@@ -1,138 +1,18 @@
 [
   {
-    "name": "mukesh",
-    "gh": "0xmukesh",
-    "url": "https://0xmukesh.github.io"
-  },
-  {
-    "name": "rohith",
-    "gh": "rv178",
-    "url": "https://rohith.net"
-  },
-  {
-    "name": "namish",
-    "gh": "namishh",
-    "url": "https://namishh.com"
-  },
-  {
     "name": "datavorous",
     "gh": "datavorous",
-    "url": "https://datavorous.github.io"
+    "url": "https://datavorous.com/"
   },
   {
     "name": "nisarga",
     "gh": "ni5arga",
-    "url": "https://ni5arga.com"
+    "url": "https://ni5arga.com/"
   },
   {
-    "name": "kewkartik",
-    "gh": "kewonit",
-    "url": "https://kew.edbn.me/"
-  },
-  {
-    "name": "silicognition",
-    "gh": "sortira",
-    "url": "https://silicognition.is-a.dev"
-  },
-  {
-    "name": "0xn1nja",
-    "gh": "0xn1nja",
-    "url": "https://www.0xn1nja.dev"
-  },
-  {
-    "name": "aspizu",
-    "gh": "aspizu",
-    "url": "https://aspiz.uk"
-  },
-  {
-    "name": "bl1nd",
-    "gh": "blindandinsane",
-    "url": "https://bl1nd.space"
-  },
-  {
-    "name": "anurag",
-    "gh": "anuraglol",
-    "url": "https://anurag.tech"
-  },
-  {
-    "name": "moofin",
-    "gh": "mooofin",
-    "url": "https://mooofin.github.io/portfolio/index.html"
-  },
-  {
-    "name": "nolawz",
-    "gh": "aman333nolawz",
-    "url": "https://nolawz.xyz"
-  },
-  {
-    "name": "ashish",
-    "gh": "ashish0kumar",
-    "url": "https://ashishh.bearblog.dev"
-  },
-  {
-    "name": "sarthak",
-    "gh": "Sarthak-Sidhant",
-    "url": "https://sarthaksidhant.com"
-  },
-  {
-    "name": "seivarya",
-    "gh": "seivarya",
-    "url": "https://www.seivarya.in"
-  },
-  {
-    "name": "cxinu",
-    "gh": "cxinu",
-    "url": "https://cxinu.github.io"
-  },
-  {
-    "name": "soulssyntax",
-    "gh": "souls-syntax",
-    "url": "https://masterrecord.chaldea.moe/"
-  },
-  {
-    "name": "chiroyce",
-    "gh": "chiroyce1",
-    "url": "https://chiroyce.dev"
-  },
-  {
-    "name": "tanmoy",
-    "gh": "tnm-yes-anyidea",
-    "url": "https://tnm-yes-anyidea.pages.dev/"
-  },
-  {
-    "name": "prashant",
-    "gh": "pandey-ps",
-    "url": "https://pandeyps.in"
-  },
-  {
-    "name": "nithitsuki",
-    "gh": "nithitsuki",
-    "url": "https://nithitsuki.com"
-  },
-  {
-    "name": "ayush",
-    "gh": "ahhyoushh",
-    "url": "https://ahhyoushh.github.io"
-  },
-  {
-    "name": "farhan",
-    "gh": "farhan291",
-    "url": "https://www.mdfarhan.net/"
-  },
-  {
-    "name": "rylen",
-    "gh": "rylena",
-    "url": "https://RylenAnil.xyz"
-  },
-  {
-    "name": "chaitanya",
-    "gh": "chtnnh",
-    "url": "https://me.chtnnhfoundation.org"
-  },
-  {
-    "name": "arnesh",
-    "gh": "ArneshBanerjee",
-    "url": "https://arneshbanerjee.dev/"
+    "name": "podman",
+    "gh": "",
+    "url": "https://blog.podman.io/"
   },
   {
     "name": "shriram",
@@ -140,74 +20,89 @@
     "url": "https://blogs.pwnedby.me/"
   },
   {
-    "name": "manav",
-    "gh": "0x4r35",
-    "url": "https://github.com/0x4r35"
-  },
-  {
-    "name": "kalash",
-    "gh": "kalashb",
-    "url": "https://kalashb.com"
-  },
-  {
-    "name": "manan",
-    "gh": "manan025",
-    "url": "https://mrkr.me"
-  },
-  {
-	  "name": "xevrion",
-	  "gh": "xevrion",
-	  "url": "https://xevrion.dev"
-  },
-  {
-    "name": "RohitTanwar",
-    "gh": "rohitanwar",
-    "url": "https://tanwar.dev"
-  },
-  {
-    "name": "AryanBaburajan",
-    "gh": "aryanbaburajan",
-    "url": "https://www.aryanbaburajan.com/"
-  },
-  {
-    "name": "VrajVed",
-    "gh": "VrajVed",
-    "url": "https://vrajved.tech"
-  },
-  {
-    "name": "nairadithya",
-    "gh": "nairadithya",
-    "url": "https://adithyanair.com"
-  },
-  {
-    "name": "tanmay",
-    "gh": "sarkartanmay393",
-    "url": "https://tanmay.im"
-  },
-  {
-    "name": "anshu",
-    "gh": "su6u",
-    "url": "https://anshu.sh"
-  },
-  {
-    "name": "robin",
-    "gh": "robinroy03",
-    "url": "https://robinroy.xyz/"
-  },
-  {
-    "name": "parth",
-    "gh": "rigalis",
-    "url": "https://rigalis.me"
+    "name": "nolawz",
+    "gh": "aman333nolawz",
+    "url": "https://nolawz.xyz/"
   },
   {
     "name": "epestr",
     "gh": "mTvare6",
-    "url": "https://epestr.com"
+    "url": "https://epestr.com/"
   },
   {
-    "name": "zeeman",
-    "gh": "slightlyepic",
-    "url": "https://abhigyan.dev"
+    "name": "namish",
+    "gh": "namishh",
+    "url": "https://namishh.com/"
+  },
+  {
+    "name": "shubham",
+    "gh": "shoobham84",
+    "url": "https://shoobham84.github.io/"
+  },
+  {
+    "name": "moofin",
+    "gh": "mooofin",
+    "url": "https://mooofin.github.io/portfolio/index.html"
+  },
+  {
+    "name": "axissprime",
+    "gh": "",
+    "url": "https://www.axisspri.me/"
+  },
+  {
+    "name": "arnesh",
+    "gh": "ArneshBanerjee",
+    "url": "https://arneshbanerjee.dev/"
+  },
+  {
+    "name": "anishfn",
+    "gh": "",
+    "url": "https://www.anishfn.ink/"
+  },
+  {
+    "name": "nexxel",
+    "gh": "",
+    "url": "https://www.nexxel.dev/"
+  },
+  {
+    "name": "de-engineer",
+    "gh": "de-engineer",
+    "url": "https://de-engineer.github.io/"
+  },
+  {
+    "name": "rohith",
+    "gh": "rv178",
+    "url": "https://rohith.net/"
+  },
+  {
+    "name": "karansaini",
+    "gh": "",
+    "url": "https://karansaini.com/"
+  },
+  {
+    "name": "weptune",
+    "gh": "",
+    "url": "https://www.weptune.dev/"
+  },
+  {
+    "name": "zahintapadar",
+    "gh": "zahintapadar",
+    "url": "https://zahintapadar.github.io/"
+  },
+  {
+    "name": "mukesh",
+    "gh": "0xmukesh",
+    "url": "https://mukesh.0xc84.fyi/"
+  },
+  {
+    "name": "ayush",
+    "gh": "ahhyoushh",
+    "url": "https://ahhyoushh.github.io/"
+  },
+  {
+    "name": "rycerz",
+    "gh": "",
+    "url": "https://rycerz.es/"
   },
   {
     "name": "ved-in",
@@ -215,23 +110,38 @@
     "url": "https://ved-in.github.io/"
   },
   {
-    "name": "shubham",
-    "gh": "shoobham84",
-    "url": "https://shoobham84.github.io/"
-  },
-	{
-		"name": "syswraith",
-		"gh": "syswraith",
-		"url": "https://syswraith.com/"
-	},
-  {
-    "name": "niel",
-    "gh": "nielandvoid",
-    "url": "https://nielandvoid.com"
-  },
-	{
     "name": "angad",
     "gh": "AngadBasandrai",
     "url": "https://angadbasandrai.github.io/"
+  },
+  {
+    "name": "nematica",
+    "gh": "",
+    "url": "https://nematica.weptune.dev/"
+  },
+  {
+    "name": "sachinnchaudhary",
+    "gh": "sachinnchaudhary",
+    "url": "https://sachinnchaudhary.github.io/"
+  },
+  {
+    "name": "vaibhaav",
+    "gh": "",
+    "url": "https://vaibhaav.in/"
+  },
+  {
+    "name": "zeeman",
+    "gh": "slightlyepic",
+    "url": "https://abhigyan.dev/"
+  },
+  {
+    "name": "sounddrill31",
+    "gh": "sounddrill31",
+    "url": "https://sounddrill31.github.io/"
+  },
+  {
+    "name": "syswraith",
+    "gh": "syswraith",
+    "url": "https://syswraith.com/"
   }
 ]

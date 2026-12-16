@@ -22,7 +22,7 @@
       if (!item.hidden) matches++;
     });
     section.hidden = matches === 0;
-    status.textContent = terms.length ? `${matches} of ${items.length} members found.` : "";
+    status.textContent = terms.length ? `${matches} of ${items.length} sites found.` : "";
     empty.hidden = matches !== 0;
   }
 
