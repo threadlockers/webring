@@ -14,12 +14,6 @@
       "checked_at": "2026-12-16T07:47:33.524Z",
       "detail": "No visible webring link on the homepage."
     },
-    "podman": {
-      "url": "https://blog.podman.io/",
-      "status": "missing",
-      "checked_at": "2026-12-16T07:47:33.524Z",
-      "detail": "No visible webring link on the homepage."
-    },
     "shriram": {
       "url": "https://blogs.pwnedby.me/",
       "status": "verified",
