@@ -147,6 +147,9 @@ func TestPagesAndAssets(t *testing.T) {
 		t.Fatal("post title or visible date is missing")
 	}
 	index := request(handler, "GET", "/").Body.String()
+	if strings.Count(index, `class="member-list"`) != 1 || strings.Contains(strings.ToLower(index), "founder") {
+		t.Fatal("all members must share one directory list without a founders section")
+	}
 	for _, entry := range ringEntries(t) {
 		if !strings.Contains(index, `data-name="`+html.EscapeString(entry.Name)+`"`) {
 			t.Errorf("member %s is absent from the directory", entry.Name)

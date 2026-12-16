@@ -79,10 +79,9 @@ The directory, update list, and posts share `style.css`. Its base styles match
 column, a light gray background, and blue underlined links. The favicon and
 webring badges are served from `assets/`.
 
-The directory works without JavaScript. With JavaScript, it shuffles the member
-list and searches names, website URLs, and GitHub usernames, including founders.
+The directory works without JavaScript. With JavaScript, it shuffles all members
+equally in one list and searches names, website URLs, and GitHub usernames.
 Previous and next links always follow the order in `webring.json`; the display
 shuffle does not change the ring.
-
 
 

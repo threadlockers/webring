@@ -3,14 +3,11 @@
   const status = document.getElementById("search-status");
   const empty = document.getElementById("empty");
   const members = document.getElementById("members");
-  const sections = [
-    document.getElementById("founders-section"),
-    document.getElementById("members-section"),
-  ];
-  const items = Array.from(document.querySelectorAll(".member-list li"));
+  const section = document.getElementById("members-section");
+  const items = Array.from(members.children);
 
   // Shuffle the directory without changing the ring's previous/next order.
-  const shuffled = Array.from(members.children);
+  const shuffled = [...items];
   for (let i = shuffled.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
@@ -24,9 +21,7 @@
       item.hidden = !terms.every(term => item.dataset.search.includes(term));
       if (!item.hidden) matches++;
     });
-    sections.forEach(function (section) {
-      section.hidden = !Array.from(section.querySelectorAll("li")).some(item => !item.hidden);
-    });
+    section.hidden = matches === 0;
     status.textContent = terms.length ? `${matches} of ${items.length} members found.` : "";
     empty.hidden = matches !== 0;
   }

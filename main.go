@@ -62,8 +62,6 @@ func host(raw string) string {
 	return strings.TrimPrefix(u.Host, "www.")
 }
 
-var founderNames = map[string]bool{"datavorous": true, "nisarga": true}
-
 func buildMembers(entries []WebringEntry) string {
 	var b strings.Builder
 	for _, e := range entries {
@@ -81,10 +79,9 @@ func buildMembers(entries []WebringEntry) string {
 	return b.String()
 }
 
-func renderIndex(founders, members []WebringEntry) []byte {
-	out := strings.Replace(string(indexHTML), "<!--FOUNDERS-->", buildMembers(founders), 1)
-	out = strings.Replace(out, "<!--MEMBERS-->", buildMembers(members), 1)
-	out = strings.Replace(out, "<!--COUNT-->", fmt.Sprintf("%d members", len(founders)+len(members)), 1)
+func renderIndex(members []WebringEntry) []byte {
+	out := strings.Replace(string(indexHTML), "<!--MEMBERS-->", buildMembers(members), 1)
+	out = strings.Replace(out, "<!--COUNT-->", fmt.Sprintf("%d members", len(members)), 1)
 	return []byte(out)
 }
 
@@ -163,16 +160,7 @@ func newHandler() http.Handler {
 		os.Exit(1)
 	}
 
-	var founders, members []WebringEntry
-	for _, e := range webring {
-		if founderNames[e.Name] {
-			founders = append(founders, e)
-		} else {
-			members = append(members, e)
-		}
-	}
-
-	page := renderIndex(founders, members)
+	page := renderIndex(webring)
 
 	md := goldmark.New()
 
