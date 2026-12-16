@@ -37,22 +37,7 @@ figcaption { margin-top: .4em; color: #767a82; font-size: .9em; font-style: ital
 
 [hidden] { display: none !important; }
 a { overflow-wrap: anywhere; }
-a:focus-visible, input:focus-visible { outline: 2px solid #1656cc; outline-offset: 3px; }
-label { display: block; margin-bottom: .35em; }
-input[type="search"] {
-  box-sizing: border-box;
-  width: 100%;
-  padding: .5em .65em;
-  border: 1px solid #767a82;
-  border-radius: 0;
-  font: inherit;
-  color: inherit;
-  background: transparent;
-}
-input::placeholder { color: #666; opacity: 1; }
-#search-controls { margin: 2em 0 1em; }
-.search-status { margin: .35em 0 0; color: #666; font-size: .9em; }
-.search-status:empty { display: none; }
+a:focus-visible { outline: 2px solid #1656cc; outline-offset: 3px; }
 .ring-status { color: #666; font-size: .85em; }
 .post-list article { margin: 2em 0; }
 .post-list h2 { margin-bottom: .25em; }

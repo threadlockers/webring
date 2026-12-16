@@ -70,8 +70,7 @@ func buildMembers(entries []WebringEntry, checks map[string]Verification, now ti
 	var b strings.Builder
 	for _, e := range entries {
 		name := html.EscapeString(e.Name)
-		search := html.EscapeString(strings.ToLower(e.Name + " " + e.Url + " " + e.Gh))
-		b.WriteString(`<li data-name="` + name + `" data-search="` + search + `">`)
+		b.WriteString(`<li data-name="` + name + `">`)
 		b.WriteString(`<a href="` + html.EscapeString(e.Url) + `">` + html.EscapeString(host(e.Url)) + `</a>`)
 		if !hasVerifiedRingLink(e, checks, now) {
 			b.WriteString(` <span class="ring-status">(ring link not updated)</span>`)
@@ -235,9 +234,10 @@ func handlerFor(webring []WebringEntry, checks map[string]Verification) http.Han
 		reqHost = strings.TrimSuffix(strings.ToLower(reqHost), ".")
 
 		if strings.HasSuffix(reqHost, ".seggs.lol") && !slices.Contains(hostsToIgnore, reqHost) {
+			w.Header().Set("Cache-Control", "no-store")
 			sub := strings.TrimSuffix(reqHost, ".seggs.lol")
 			for _, entry := range webring {
-				if strings.EqualFold(entry.Name, sub) {
+				if strings.EqualFold(entry.Name, sub) && hasVerifiedRingLink(entry, checks, time.Now()) {
 					http.Redirect(w, r, entry.Url, http.StatusFound)
 					return
 				}
@@ -258,12 +258,13 @@ func handlerFor(webring []WebringEntry, checks map[string]Verification) http.Han
 	})
 
 	mux.HandleFunc("GET /webring", func(w http.ResponseWriter, r *http.Request) {
-		buildJsonResponse(w, http.StatusOK, webring)
+		w.Header().Set("Cache-Control", "no-store")
+		buildJsonResponse(w, http.StatusOK, activeEntries(webring, checks, time.Now()))
 	})
 
 	mux.HandleFunc("GET /webring/active", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Cache-Control", "no-store")
-		buildJsonResponse(w, http.StatusOK, webring)
+		buildJsonResponse(w, http.StatusOK, activeEntries(webring, checks, time.Now()))
 	})
 
 	mux.HandleFunc("GET /redirect", func(w http.ResponseWriter, r *http.Request) {
@@ -310,20 +311,28 @@ func handlerFor(webring []WebringEntry, checks map[string]Verification) http.Han
 		if dir == "prev" {
 			step = -1
 		}
-		candidate := webring[(index+step+len(webring))%len(webring)]
-		setCorsHeaders(w)
-		http.Redirect(w, r, candidate.Url, http.StatusFound)
+		now := time.Now()
+		for distance := 1; distance <= len(webring); distance++ {
+			candidate := webring[(index+step*distance+len(webring))%len(webring)]
+			if hasVerifiedRingLink(candidate, checks, now) {
+				setCorsHeaders(w)
+				http.Redirect(w, r, candidate.Url, http.StatusFound)
+				return
+			}
+		}
+		buildJsonResponse(w, http.StatusServiceUnavailable, map[string]string{"error": "no sites currently have a verified webring backlink"})
 	})
 
 	mux.HandleFunc("GET /random", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Cache-Control", "no-store")
 		setCorsHeaders(w)
-		if len(webring) == 0 {
-			buildJsonResponse(w, http.StatusServiceUnavailable, map[string]string{"error": "the webring has no members yet"})
+		active := activeEntries(webring, checks, time.Now())
+		if len(active) == 0 {
+			buildJsonResponse(w, http.StatusServiceUnavailable, map[string]string{"error": "no sites currently have a verified webring backlink"})
 			return
 		}
-		index := rand.Intn(len(webring))
-		http.Redirect(w, r, webring[index].Url, http.StatusFound)
+		index := rand.Intn(len(active))
+		http.Redirect(w, r, active[index].Url, http.StatusFound)
 	})
 
 	mux.HandleFunc("GET /blog/", func(w http.ResponseWriter, r *http.Request) {

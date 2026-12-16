@@ -117,7 +117,7 @@ async function main() {
   await writeFile(path + ".tmp", JSON.stringify(snapshot, null, 2) + "\n");
   await rename(path + ".tmp", path);
   const verified = [...records.values()].filter(r => Date.parse(r.valid_until) > now.getTime()).length;
-  const summary = `${verified} of ${entries.length} sites have a verified webring link. All ${entries.length} sites remain in ring navigation.`;
+  const summary = `${verified} of ${entries.length} sites have a verified webring link and are eligible for the APIs and navigation. All ${entries.length} sites remain in the directory.`;
   console.log(summary);
   if (process.env.GITHUB_STEP_SUMMARY) {
     await appendFile(process.env.GITHUB_STEP_SUMMARY, summary + "\n\n" +

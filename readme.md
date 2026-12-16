@@ -26,14 +26,14 @@ Once your work is in the blogroll, append your site's entry to
 }
 ```
 
-once your entry gets added to the webring, you can use `https://<name>.seggs.lol` as a redirect to your site. 
+Once your site's backlink is verified, `https://<name>.seggs.lol` redirects to it.
 
 ## who participates in the ring?
 
-Every blogroll domain stays in the directory and in previous, next, and random
-navigation. A site without a currently verified homepage backlink gets a grey
-`(ring link not updated)` note beside its domain. The note does not affect its
-place in the ring or its chance of being picked at random.
+Every blogroll domain stays in the directory. Only sites with a currently
+verified homepage backlink appear in the member APIs and previous, next, and
+random navigation. Other sites get a grey `(ring link not updated)` note beside
+their domain and remain available as direct links in the directory.
 
 A visible link to `https://ring.seggs.lol/`, its random route, or its
 previous/next routes qualifies. A general community link to
@@ -43,15 +43,18 @@ do not need a widget; the checker visits each site's main homepage. Hidden
 links, comments, and code examples do not count.
 
 The checker runs daily and on pushes to `main`. Two successful homepage loads
-without a backlink add the note. Restoring the link clears it on the next check.
+without a backlink add the note and exclude the site from the APIs and navigation.
+Restoring the link clears the note and restores participation on the next check.
 If a homepage is unavailable or blocks the checker, a previous verification
 remains valid for at most 72 hours after its last success. Unverified or expired
-checks show the note. No check result removes a site from navigation.
+checks show the note and exclude the site from the APIs and navigation.
 
-`GET /webring` returns the full ring. `/webring/active` is retained as an alias
-for that same list. Navigation returns HTTP 503 only when the ring is empty.
+`GET /webring` and `GET /webring/active` return only verified participants.
+Previous and next links skip unverified destinations, even when starting from
+an unverified site. Random selects only verified participants. Navigation
+returns HTTP 503 when none are eligible, and unverified site aliases return 404.
 Verification is saved in `verification.json` and deployed automatically. The
-page checks expiry on each request so that labels stay current.
+page and APIs check expiry on each request so that labels and participation stay current.
 
 ## how to add prev / next / random to your site?
 
@@ -125,8 +128,9 @@ column, a light gray background, and blue underlined links. The favicon and
 webring badges are served from `assets/`.
 
 The directory works without JavaScript. With JavaScript, it shuffles all members
-equally in one list and searches names, website URLs, and GitHub usernames.
+equally in one list.
 Links display the site's domain. A homepage path is allowed when the domain root
 does not serve the site (for example, Mooofin's `/portfolio/index.html`).
-Previous and next links follow every entry in `webring.json`. The display
-shuffle does not change that order. Random gives every site the same chance.
+Previous and next links follow `webring.json`, skipping unverified destinations.
+The display shuffle does not change that order. Random gives every verified site
+the same chance.

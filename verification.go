@@ -20,3 +20,13 @@ func hasVerifiedRingLink(entry WebringEntry, checks map[string]Verification, now
 	expires, err := time.Parse(time.RFC3339, check.ValidUntil)
 	return err == nil && expires.After(now)
 }
+
+func activeEntries(entries []WebringEntry, checks map[string]Verification, now time.Time) []WebringEntry {
+	active := make([]WebringEntry, 0, len(entries))
+	for _, entry := range entries {
+		if hasVerifiedRingLink(entry, checks, now) {
+			active = append(active, entry)
+		}
+	}
+	return active
+}

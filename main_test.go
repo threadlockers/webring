@@ -28,7 +28,7 @@ func request(handler http.Handler, method, target string) *httptest.ResponseReco
 
 func TestRingNavigation(t *testing.T) {
 	entries := ringEntries(t)
-	handler := handlerFor(entries, nil)
+	handler := handlerFor(entries, verifiedChecks(entries))
 	if len(entries) == 0 {
 		t.Fatal("the published ring must have members")
 	}
@@ -59,8 +59,8 @@ func TestRingNavigation(t *testing.T) {
 }
 
 func TestMemberAPIAndAliases(t *testing.T) {
-	handler := newHandler()
 	entries := ringEntries(t)
+	handler := handlerFor(entries, verifiedChecks(entries))
 	w := request(handler, "GET", "/webring")
 	var got []WebringEntry
 	if err := json.Unmarshal(w.Body.Bytes(), &got); err != nil {
@@ -89,7 +89,8 @@ func TestMemberAPIAndAliases(t *testing.T) {
 }
 
 func TestRandomSite(t *testing.T) {
-	handler := handlerFor(ringEntries(t), nil)
+	entries := ringEntries(t)
+	handler := handlerFor(entries, verifiedChecks(entries))
 	valid := make(map[string]bool)
 	for _, entry := range ringEntries(t) {
 		valid[entry.Url] = true

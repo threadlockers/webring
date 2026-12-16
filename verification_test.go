@@ -41,7 +41,7 @@ func TestVerificationExpiry(t *testing.T) {
 	}
 }
 
-func TestNavigationKeepsUnverifiedSites(t *testing.T) {
+func TestNavigationSkipsUnverifiedSites(t *testing.T) {
 	entries := []WebringEntry{
 		{Name: "a", Url: "https://a.example/"},
 		{Name: "b", Url: "https://b.example/"},
@@ -57,7 +57,11 @@ func TestNavigationKeepsUnverifiedSites(t *testing.T) {
 			step int
 		}{{"next", 1}, {"prev", -1}} {
 			w := request(handler, "GET", "/redirect?from="+entry.Name+"&dir="+direction.name)
-			want := entries[(i+direction.step+len(entries))%len(entries)].Url
+			candidate := (i + direction.step + len(entries)) % len(entries)
+			for candidate != 0 && candidate != 3 {
+				candidate = (candidate + direction.step + len(entries)) % len(entries)
+			}
+			want := entries[candidate].Url
 			if w.Code != http.StatusFound || w.Header().Get("Location") != want {
 				t.Errorf("%s %s returned %d %q, want %q", entry.Name, direction.name, w.Code, w.Header().Get("Location"), want)
 			}
@@ -69,8 +73,24 @@ func TestNavigationKeepsUnverifiedSites(t *testing.T) {
 		if err := json.Unmarshal(w.Body.Bytes(), &active); err != nil {
 			t.Fatal(err)
 		}
-		if !reflect.DeepEqual(active, entries) {
-			t.Fatalf("%s excluded sites: %v", path, active)
+		if !reflect.DeepEqual(active, []WebringEntry{entries[0], entries[3]}) {
+			t.Fatalf("%s included unverified sites or changed order: %v", path, active)
+		}
+	}
+	for range 30 {
+		w := request(handler, "GET", "/random")
+		if w.Code != http.StatusFound || (w.Header().Get("Location") != entries[0].Url && w.Header().Get("Location") != entries[3].Url) {
+			t.Fatalf("random visited an unverified site: %d %q", w.Code, w.Header().Get("Location"))
+		}
+	}
+	for _, entry := range entries {
+		w := request(handler, "GET", "https://"+entry.Name+".seggs.lol/")
+		want := http.StatusNotFound
+		if entry.Name == "a" || entry.Name == "d" {
+			want = http.StatusFound
+		}
+		if w.Code != want {
+			t.Errorf("alias %s returned %d, want %d", entry.Name, w.Code, want)
 		}
 	}
 	index := request(handler, "GET", "/").Body.String()
@@ -85,17 +105,59 @@ func TestNavigationKeepsUnverifiedSites(t *testing.T) {
 	}
 }
 
-func TestNoVerifiedSitesStillNavigate(t *testing.T) {
+func TestNoVerifiedSitesDoNotNavigate(t *testing.T) {
 	entries := []WebringEntry{{Name: "a", Url: "https://a.example/"}}
 	handler := handlerFor(entries, nil)
 	for _, path := range []string{"/random", "/redirect?from=a&dir=next", "/redirect?from=a&dir=prev"} {
-		if w := request(handler, "GET", path); w.Code != http.StatusFound || w.Header().Get("Location") != entries[0].Url {
-			t.Errorf("unverified single-site ring failed for %s: %d %q", path, w.Code, w.Header().Get("Location"))
+		if w := request(handler, "GET", path); w.Code != http.StatusServiceUnavailable || w.Header().Get("Location") != "" {
+			t.Errorf("unverified single-site ring allowed navigation for %s: %d %q", path, w.Code, w.Header().Get("Location"))
 		}
 	}
 	index := request(handler, "GET", "/").Body.String()
 	if strings.Count(index, "(ring link not updated)") != 1 {
 		t.Fatal("unverified site needs one note")
+	}
+	for _, path := range []string{"/webring", "/webring/active"} {
+		w := request(handler, "GET", path)
+		if w.Code != http.StatusOK || strings.TrimSpace(w.Body.String()) != "[]" {
+			t.Fatalf("empty participants must return an empty JSON array: %s", w.Body.String())
+		}
+	}
+}
+
+func TestSingleVerifiedSiteWraps(t *testing.T) {
+	entries := []WebringEntry{{Name: "a", Url: "https://a.example/"}, {Name: "b", Url: "https://b.example/"}}
+	handler := handlerFor(entries, verifiedChecks(entries[:1]))
+	for _, path := range []string{"/random", "/redirect?from=a&dir=prev", "/redirect?from=a&dir=next", "/redirect?from=b&dir=next"} {
+		w := request(handler, "GET", path)
+		if w.Code != http.StatusFound || w.Header().Get("Location") != entries[0].Url {
+			t.Fatalf("single participant failed for %s: %d %q", path, w.Code, w.Header().Get("Location"))
+		}
+	}
+}
+
+func TestExpiryExcludesSitesOnEachRequest(t *testing.T) {
+	entries := []WebringEntry{{Name: "a", Url: "https://a.example/"}}
+	checks := verifiedChecks(entries)
+	handler := handlerFor(entries, checks)
+	if request(handler, "GET", "/random").Code != http.StatusFound {
+		t.Fatal("verified site should participate")
+	}
+	check := checks["a"]
+	check.ValidUntil = time.Now().Add(-time.Second).Format(time.RFC3339)
+	checks["a"] = check
+	for _, path := range []string{"/random", "/redirect?from=a&dir=next"} {
+		if request(handler, "GET", path).Code != http.StatusServiceUnavailable {
+			t.Fatalf("expired site still participates: %s", path)
+		}
+	}
+	for _, path := range []string{"/webring", "/webring/active"} {
+		if strings.TrimSpace(request(handler, "GET", path).Body.String()) != "[]" {
+			t.Fatalf("expired site still in API: %s", path)
+		}
+	}
+	if request(handler, "GET", "https://a.seggs.lol/").Code != http.StatusNotFound {
+		t.Fatal("expired site alias still redirects")
 	}
 }
 
