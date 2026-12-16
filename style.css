@@ -32,6 +32,7 @@ figure img { width: 100%; }
 figcaption { margin-top: .4em; color: #767a82; font-size: .9em; font-style: italic; }
 @media (max-width: 480px) {
   body { font-size: 17px; padding: 4em 1.25em 6em; }
+  .member-list { padding-inline-start: 1.5em; }
 }
 
 [hidden] { display: none !important; }
@@ -52,8 +53,7 @@ input::placeholder { color: #666; opacity: 1; }
 #search-controls { margin: 2em 0 1em; }
 .search-status { margin: .35em 0 0; color: #666; font-size: .9em; }
 .search-status:empty { display: none; }
-.member-list { padding-left: 1.25em; }
-.member-list li { margin-bottom: .65em; }
+.ring-status { color: #666; font-size: .85em; }
 .post-list article { margin: 2em 0; }
 .post-list h2 { margin-bottom: .25em; }
 .post-list .article-date { margin-top: 0; }

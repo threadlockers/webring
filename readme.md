@@ -30,27 +30,27 @@ once your entry gets added to the webring, you can use `https://<name>.seggs.lol
 
 ## who participates in the ring?
 
-The directory keeps all sites from the blogroll. Previous, next, and random
-only visit sites with a visible backlink on their main homepage. Individual
-articles do not need a ring widget.
+Every blogroll domain stays in the directory and in previous, next, and random
+navigation. A site without a currently verified homepage backlink gets a grey
+`(ring link not updated)` note beside its domain. The note does not affect its
+place in the ring or its chance of being picked at random.
 
-A link to `https://threadlocked.xyz/` qualifies. Existing links to the ring
-homepage, random route, or previous/next routes also qualify. Previous/next
-links must use the site's exact `name` from `webring.json`. Hidden links,
-comments, and code examples do not count.
+A visible link to `https://threadlocked.xyz/` qualifies. Existing links to the
+ring homepage, random route, or previous/next routes also qualify. Previous/next
+links must use the site's exact `name` from `webring.json`. Individual articles
+do not need a widget; the checker visits each site's main homepage. Hidden
+links, comments, and code examples do not count.
 
 The checker runs daily and on pushes to `main`. Two successful homepage loads
-without a backlink remove the site from navigation on that check. Restoring
-the link brings it back on the next check. If a homepage is unavailable or
-blocks the checker, an existing verification remains valid for at most 72
-hours after its last success. Errors never activate an unverified site or
-extend that deadline.
+without a backlink add the note. Restoring the link clears it on the next check.
+If a homepage is unavailable or blocks the checker, a previous verification
+remains valid for at most 72 hours after its last success. Unverified or expired
+checks show the note. No check result removes a site from navigation.
 
-`GET /webring` returns the directory; `GET /webring/active` returns current
-participants. If none are eligible, navigation returns HTTP 503. Verification
-is saved in `verification.json` and deployed automatically. The Worker also
-checks expiry on every navigation request, so stale verification expires even
-if a scheduled run fails.
+`GET /webring` returns the full ring. `/webring/active` is retained as an alias
+for that same list. Navigation returns HTTP 503 only when the ring is empty.
+Verification is saved in `verification.json` and deployed automatically. The
+page checks expiry on each request so that labels stay current.
 
 ## how to add prev / next / random to your site?
 
@@ -127,7 +127,6 @@ The directory works without JavaScript. With JavaScript, it shuffles all members
 equally in one list and searches names, website URLs, and GitHub usernames.
 Links display the site's domain. A homepage path is allowed when the domain root
 does not serve the site (for example, Mooofin's `/portfolio/index.html`).
-Previous and next links follow the order in `webring.json`, skipping sites
-without current verification. The display shuffle does not change that order.
-Random gives each eligible site the same chance.
+Previous and next links follow every entry in `webring.json`. The display
+shuffle does not change that order. Random gives every site the same chance.
 

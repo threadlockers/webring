@@ -20,7 +20,7 @@ test("only real Threadlocked homepage or ring links qualify", () => {
   ]) assert.equal(isRingLink(link, "member"), false, link);
 });
 
-test("confirmed removal deactivates immediately; errors cannot activate or extend verification", () => {
+test("confirmed removal clears verification; errors cannot create or extend verification", () => {
   const entry = { name: "member", url: "https://member.example/" };
   const now = new Date("2026-12-16T00:00:00Z");
   const verified = updateVerification(entry, { status: "verified", link: "https://threadlocked.xyz/" }, {}, now);

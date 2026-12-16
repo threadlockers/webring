@@ -116,8 +116,8 @@ async function main() {
   const path = fileURLToPath(new URL("verification.json", root));
   await writeFile(path + ".tmp", JSON.stringify(snapshot, null, 2) + "\n");
   await rename(path + ".tmp", path);
-  const participating = [...records.values()].filter(r => Date.parse(r.valid_until) > now.getTime()).length;
-  const summary = `${participating} of ${entries.length} directory sites currently participate in ring navigation.`;
+  const verified = [...records.values()].filter(r => Date.parse(r.valid_until) > now.getTime()).length;
+  const summary = `${verified} of ${entries.length} sites have current backlink verification. All ${entries.length} sites remain in ring navigation.`;
   console.log(summary);
   if (process.env.GITHUB_STEP_SUMMARY) {
     await appendFile(process.env.GITHUB_STEP_SUMMARY, summary + "\n\n" +
