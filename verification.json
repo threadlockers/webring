@@ -188,6 +188,14 @@
       "status": "missing",
       "checked_at": "2026-12-16T11:47:42.488Z",
       "detail": "No visible webring link on the homepage."
+    },
+    "rylen": {
+      "url": "https://rylenanil.com/",
+      "status": "verified",
+      "checked_at": "2026-12-16T12:22:15.412Z",
+      "last_verified_at": "2026-12-16T12:22:15.412Z",
+      "valid_until": "2026-12-19T12:22:15.412Z",
+      "link": "https://ring.seggs.lol/"
     }
   }
 }
