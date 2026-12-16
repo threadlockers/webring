@@ -1,14 +1,61 @@
-name: Deploy
+name: Verify and deploy
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ring-production
+  cancel-in-progress: false
 
 jobs:
-  deploy:
+  audit:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm run test:links
+      - run: pnpm run check-links
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: backlink-verification
+          path: verification.json
+          if-no-files-found: error
+          retention-days: 7
+
+  deploy:
+    needs: audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: backlink-verification
 
       - uses: actions/setup-go@v5
         with:
@@ -24,11 +71,35 @@ jobs:
           cache: pnpm
 
       - run: pnpm install --frozen-lockfile
-
       - run: go test ./...
-
+      - run: go vet ./...
       - run: pnpm run build
 
+      - name: Save verification if this revision is still current
+        id: snapshot
+        env:
+          RUN_BRANCH: ${{ github.ref }}
+        run: |
+          if [ "$RUN_BRANCH" != "refs/heads/main" ]; then
+            echo "Skipping production deploy from a non-main branch."
+            exit 0
+          fi
+          git fetch origin main
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+            echo "A newer revision is queued; skipping this deployment."
+            exit 0
+          fi
+          git add verification.json
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'chore: refresh homepage backlink verification'
+            git push origin HEAD:main
+          fi
+          echo "current=true" >> "$GITHUB_OUTPUT"
+
+      # A commit made with GITHUB_TOKEN does not trigger another push workflow.
       - run: pnpm run deploy
+        if: steps.snapshot.outputs.current == 'true'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

@@ -1,11 +1,14 @@
 {
   "private": true,
   "scripts": {
+    "check-links": "node scripts/verify-links.mjs",
+    "test:links": "node --test scripts/verify-links.test.mjs",
     "build": "go run github.com/syumai/workers/cmd/workers-assets-gen -mode=go -o ./dist && GOOS=js GOARCH=wasm go build -o ./dist/app.wasm .",
     "deploy": "wrangler deploy",
     "dev": "wrangler dev"
   },
   "devDependencies": {
+    "playwright": "1.66.0",
     "wrangler": "^4.96.0"
   }
 }

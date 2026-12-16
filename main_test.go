@@ -27,8 +27,8 @@ func request(handler http.Handler, method, target string) *httptest.ResponseReco
 }
 
 func TestRingNavigation(t *testing.T) {
-	handler := newHandler()
 	entries := ringEntries(t)
+	handler := handlerFor(entries, verifiedChecks(entries))
 	if len(entries) == 0 {
 		t.Fatal("the published ring must have members")
 	}
@@ -89,7 +89,7 @@ func TestMemberAPIAndAliases(t *testing.T) {
 }
 
 func TestRandomSite(t *testing.T) {
-	handler := newHandler()
+	handler := handlerFor(ringEntries(t), verifiedChecks(ringEntries(t)))
 	valid := make(map[string]bool)
 	for _, entry := range ringEntries(t) {
 		valid[entry.Url] = true

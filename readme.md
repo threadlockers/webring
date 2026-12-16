@@ -28,12 +28,37 @@ Once your work is in the blogroll, append your site's entry to
 
 once your entry gets added to the webring, you can use `https://<name>.seggs.lol` as a redirect to your site. 
 
+## who participates in the ring?
+
+The directory keeps all sites from the blogroll. Previous, next, and random
+only visit sites with a visible backlink on their main homepage. Individual
+articles do not need a ring widget.
+
+A link to `https://threadlocked.xyz/` qualifies. Existing links to the ring
+homepage, random route, or previous/next routes also qualify. Previous/next
+links must use the site's exact `name` from `webring.json`. Hidden links,
+comments, and code examples do not count.
+
+The checker runs daily and on pushes to `main`. Two successful homepage loads
+without a backlink remove the site from navigation on that check. Restoring
+the link brings it back on the next check. If a homepage is unavailable or
+blocks the checker, an existing verification remains valid for at most 72
+hours after its last success. Errors never activate an unverified site or
+extend that deadline.
+
+`GET /webring` returns the directory; `GET /webring/active` returns current
+participants. If none are eligible, navigation returns HTTP 503. Verification
+is saved in `verification.json` and deployed automatically. The Worker also
+checks expiry on every navigation request, so stale verification expires even
+if a scheduled run fails.
+
 ## how to add prev / next / random to your site?
 
 the base url for the server is `https://ring.seggs.lol`. to add previous/next/random buttons to your site, use the following html snippet:
 
 ```html
-<!-- replace "your-name" with the exact name from webring.json -->
+<!-- Put this on your main homepage. Replace "your-name" with your exact name. -->
+<a href="https://threadlocked.xyz/">threadlocked</a>
 <a href="https://ring.seggs.lol/redirect?from=your-name&dir=prev">
   ← previous site
 </a>
@@ -78,7 +103,18 @@ pnpm run build
 pnpm run dev
 ```
 
-Pushes to `main` run the tests, build the Worker, and deploy it to Cloudflare.
+To check homepage backlinks locally:
+
+```sh
+pnpm exec playwright install chromium
+pnpm run test:links
+pnpm run check-links
+```
+
+The check updates `verification.json`. Pushes to `main` and the daily GitHub
+Actions schedule run the browser checks, save the verification, test the
+routes, build the Worker, and deploy it to Cloudflare. The workflow can also
+be run manually.
 
 ## site style and member order
 
@@ -91,6 +127,7 @@ The directory works without JavaScript. With JavaScript, it shuffles all members
 equally in one list and searches names, website URLs, and GitHub usernames.
 Links display the site's domain. A homepage path is allowed when the domain root
 does not serve the site (for example, Mooofin's `/portfolio/index.html`).
-Previous and next links always follow the order in `webring.json`; the display
-shuffle does not change the ring.
+Previous and next links follow the order in `webring.json`, skipping sites
+without current verification. The display shuffle does not change that order.
+Random gives each eligible site the same chance.
 

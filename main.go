@@ -15,6 +15,7 @@ import (
 	"slices"
 	"sort"
 	"strings"
+	"time"
 
 	"github.com/yuin/goldmark"
 )
@@ -35,6 +36,9 @@ type BlogPost struct {
 
 //go:embed webring.json
 var webringRaw []byte
+
+//go:embed verification.json
+var verificationRaw []byte
 
 //go:embed index.html
 var indexHTML []byte
@@ -153,7 +157,15 @@ func newHandler() http.Handler {
 		slog.Error("failed to unmarshal webring json file", "error", err)
 		os.Exit(1)
 	}
+	var snapshot VerificationSnapshot
+	if err := json.Unmarshal(verificationRaw, &snapshot); err != nil {
+		slog.Error("failed to read backlink verification", "error", err)
+		os.Exit(1)
+	}
+	return handlerFor(webring, snapshot.Sites)
+}
 
+func handlerFor(webring []WebringEntry, checks map[string]Verification) http.Handler {
 	page := renderIndex(webring)
 
 	md := goldmark.New()
@@ -208,7 +220,7 @@ func newHandler() http.Handler {
 	for _, path := range []string{"style.css", "webring.js", "assets/threadlocked-mark.png", "assets/badge-light.png", "assets/badge-dark.png"} {
 		mux.Handle("GET /"+path, files)
 	}
-	for _, path := range []string{"/webring", "/redirect", "/random"} {
+	for _, path := range []string{"/webring", "/webring/active", "/redirect", "/random"} {
 		mux.HandleFunc("OPTIONS "+path, func(w http.ResponseWriter, r *http.Request) {
 			setCorsHeaders(w)
 			w.WriteHeader(http.StatusNoContent)
@@ -248,7 +260,13 @@ func newHandler() http.Handler {
 		buildJsonResponse(w, http.StatusOK, webring)
 	})
 
+	mux.HandleFunc("GET /webring/active", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Cache-Control", "no-store")
+		buildJsonResponse(w, http.StatusOK, activeEntries(webring, checks, time.Now()))
+	})
+
 	mux.HandleFunc("GET /redirect", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Cache-Control", "no-store")
 		from := r.URL.Query().Get("from")
 		if from == "" {
 			buildJsonResponse(w, http.StatusBadRequest, map[string]string{
@@ -287,34 +305,32 @@ func newHandler() http.Handler {
 			return
 		}
 
-		url := ""
-
+		step := 1
 		if dir == "prev" {
-			if index == 0 {
-				url = webring[len(webring)-1].Url
-			} else {
-				url = webring[index-1].Url
-			}
-		} else {
-			if index == len(webring)-1 {
-				url = webring[0].Url
-			} else {
-				url = webring[index+1].Url
+			step = -1
+		}
+		now := time.Now()
+		for distance := 1; distance <= len(webring); distance++ {
+			candidate := webring[(index+step*distance+len(webring))%len(webring)]
+			if participates(candidate, checks, now) {
+				setCorsHeaders(w)
+				http.Redirect(w, r, candidate.Url, http.StatusFound)
+				return
 			}
 		}
-
-		setCorsHeaders(w)
-		http.Redirect(w, r, url, http.StatusFound)
+		buildJsonResponse(w, http.StatusServiceUnavailable, map[string]string{"error": "no sites currently have a verified Threadlocked backlink"})
 	})
 
 	mux.HandleFunc("GET /random", func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Cache-Control", "no-store")
 		setCorsHeaders(w)
-		if len(webring) == 0 {
-			buildJsonResponse(w, http.StatusServiceUnavailable, map[string]string{"error": "the webring has no members yet"})
+		active := activeEntries(webring, checks, time.Now())
+		if len(active) == 0 {
+			buildJsonResponse(w, http.StatusServiceUnavailable, map[string]string{"error": "no sites currently have a verified Threadlocked backlink"})
 			return
 		}
-		index := rand.Intn(len(webring))
-		http.Redirect(w, r, webring[index].Url, http.StatusFound)
+		index := rand.Intn(len(active))
+		http.Redirect(w, r, active[index].Url, http.StatusFound)
 	})
 
 	mux.HandleFunc("GET /blog/", func(w http.ResponseWriter, r *http.Request) {
