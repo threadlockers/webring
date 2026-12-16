@@ -35,8 +35,9 @@ navigation. A site without a currently verified homepage backlink gets a grey
 `(ring link not updated)` note beside its domain. The note does not affect its
 place in the ring or its chance of being picked at random.
 
-A visible link to `https://threadlocked.xyz/` qualifies. Existing links to the
-ring homepage, random route, or previous/next routes also qualify. Previous/next
+A visible link to `https://ring.seggs.lol/`, its random route, or its
+previous/next routes qualifies. A general community link to
+`https://threadlocked.xyz/` does not count as a webring link. Previous/next
 links must use the site's exact `name` from `webring.json`. Individual articles
 do not need a widget; the checker visits each site's main homepage. Hidden
 links, comments, and code examples do not count.
@@ -129,4 +130,3 @@ Links display the site's domain. A homepage path is allowed when the domain root
 does not serve the site (for example, Mooofin's `/portfolio/index.html`).
 Previous and next links follow every entry in `webring.json`. The display
 shuffle does not change that order. Random gives every site the same chance.
-

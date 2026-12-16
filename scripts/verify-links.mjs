@@ -10,7 +10,6 @@ export function isRingLink(href, name) {
   try { url = new URL(href); } catch { return false; }
   if (!["http:", "https:"].includes(url.protocol) || url.username || url.password || url.port) return false;
   const host = url.hostname.toLowerCase().replace(/^www\./, "");
-  if (host === "threadlocked.xyz") return url.pathname === "/";
   if (host !== "ring.seggs.lol") return false;
   if (url.pathname === "/" || url.pathname === "/random") return true;
   return url.pathname === "/redirect" && url.searchParams.get("from") === name &&
@@ -27,6 +26,7 @@ export function updateVerification(entry, result, previous, now = new Date()) {
     record.link = result.link;
   } else if (result.status === "unreachable" && sameSite &&
              ["verified", "unreachable"].includes(previous.status) &&
+             isRingLink(previous.link, entry.name) &&
              Date.parse(previous.valid_until) > now.getTime()) {
     record.valid_until = previous.valid_until;
     record.link = previous.link;
@@ -79,7 +79,7 @@ export async function checkSite(browser, entry, { settleMs = 2500, timeoutMs = 2
     if (challenged) return { status: "unreachable", detail: "Homepage returned a browser verification challenge." };
     links = [...links, ...await visibleLinks(page)];
     const link = links.find(href => isRingLink(href, entry.name));
-    return link ? { status: "verified", link } : { status: "missing", detail: "No visible Threadlocked backlink on the homepage." };
+    return link ? { status: "verified", link } : { status: "missing", detail: "No visible webring link on the homepage." };
   } catch (error) {
     return { status: "unreachable", detail: error.message.split("\n")[0].slice(0, 240) };
   } finally {
@@ -99,7 +99,7 @@ async function main() {
       while (cursor < entries.length) {
         const entry = entries[cursor++];
         let result = await checkSite(browser, entry);
-        // Confirm a missing link in a fresh browser context before deactivating a site.
+        // Confirm a missing link in a fresh browser context before clearing verification.
         if (result.status !== "verified") {
           const retry = await checkSite(browser, entry);
           result = retry.status === "verified" || result.status === retry.status
@@ -117,7 +117,7 @@ async function main() {
   await writeFile(path + ".tmp", JSON.stringify(snapshot, null, 2) + "\n");
   await rename(path + ".tmp", path);
   const verified = [...records.values()].filter(r => Date.parse(r.valid_until) > now.getTime()).length;
-  const summary = `${verified} of ${entries.length} sites have current backlink verification. All ${entries.length} sites remain in ring navigation.`;
+  const summary = `${verified} of ${entries.length} sites have a verified webring link. All ${entries.length} sites remain in ring navigation.`;
   console.log(summary);
   if (process.env.GITHUB_STEP_SUMMARY) {
     await appendFile(process.env.GITHUB_STEP_SUMMARY, summary + "\n\n" +
