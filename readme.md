@@ -4,8 +4,6 @@ a dead simple [webring](https://en.wikipedia.org/wiki/Webring) server for thread
 
 apply via mailing to join[at]threadlocked.xyz <3
 
-</div>
-
 ## how to join the webring?
 
 pull requests are restricted to users with write access only - please ping the admins in the [#webring](https://discord.com/channels/1463893045731921934/1510847098738704494) channel of the discord server to get yourself added into the webring. 
@@ -49,6 +47,42 @@ credits to [@nithitsuki](https://github.com/nithitsuki) for making these 88x31 b
 
 <img width="88" height="31" alt="image" src="https://github.com/user-attachments/assets/f4bd0e19-e15e-46ce-9505-2a373f579a73" />
 
+## local development
+
+Use Go 1.26.3 or newer. Start a local preview with:
+
+```sh
+go run .
+```
+
+Open `http://127.0.0.1:8080`. The preview uses the same routes and embedded
+assets as the Cloudflare Worker. Check the ring and page rendering with:
+
+```sh
+go test ./...
+```
+
+For the Worker build and preview, install Node.js and pnpm, then run:
+
+```sh
+pnpm install --frozen-lockfile
+pnpm run build
+pnpm run dev
+```
+
+Pushes to `main` run the tests, build the Worker, and deploy it to Cloudflare.
+
+## site style and member order
+
+The directory, update list, and posts share `style.css`. Its base styles match
+[threadlocked.xyz](https://threadlocked.xyz/): Georgia at 17px, a 640px reading
+column, a light gray background, and blue underlined links. The favicon and
+webring badges are served from `assets/`.
+
+The directory works without JavaScript. With JavaScript, it shuffles the member
+list and searches names, website URLs, and GitHub usernames, including founders.
+Previous and next links always follow the order in `webring.json`; the display
+shuffle does not change the ring.
 
 
 

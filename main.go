@@ -8,6 +8,7 @@ import (
 	"html"
 	"log/slog"
 	"math/rand"
+	"net"
 	"net/http"
 	"net/url"
 	"os"
@@ -15,7 +16,6 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/syumai/workers"
 	"github.com/yuin/goldmark"
 )
 
@@ -48,15 +48,10 @@ var postHTML []byte
 //go:embed posts/*.md
 var postsFS embed.FS
 
-var hostsToIgnore = []string{"ring.seggs.lol", "seggs.lol", "www.seggs.lol", "links.seggs.lol"}
+//go:embed style.css webring.js assets/*
+var staticFS embed.FS
 
-// initial returns the uppercased first character of s (for the letter avatar).
-func initial(s string) string {
-	for _, r := range s {
-		return strings.ToUpper(string(r))
-	}
-	return ""
-}
+var hostsToIgnore = []string{"ring.seggs.lol", "seggs.lol", "www.seggs.lol", "links.seggs.lol"}
 
 // host strips the scheme and a leading "www." from a url for display.
 func host(raw string) string {
@@ -69,42 +64,26 @@ func host(raw string) string {
 
 var founderNames = map[string]bool{"datavorous": true, "nisarga": true}
 
-func buildCards(entries []WebringEntry) string {
+func buildMembers(entries []WebringEntry) string {
 	var b strings.Builder
 	for _, e := range entries {
 		name := html.EscapeString(e.Name)
-		b.WriteString(`<div class="card" data-name="`)
-		b.WriteString(name)
-		b.WriteString(`"><a class="card-link" href="`)
-		b.WriteString(html.EscapeString(e.Url))
-		b.WriteString(`" rel="noopener"><span class="avatar">`)
-		b.WriteString(html.EscapeString(initial(e.Name)))
+		search := html.EscapeString(strings.ToLower(e.Name + " " + e.Url + " " + e.Gh))
+		b.WriteString(`<li data-name="` + name + `" data-search="` + search + `">`)
+		b.WriteString(`<a href="` + html.EscapeString(e.Url) + `">` + name + `</a>`)
+		b.WriteString(` <span class="member-details">— ` + html.EscapeString(host(e.Url)))
 		if e.Gh != "" {
-			b.WriteString(`<img src="https://avatars.githubusercontent.com/`)
-			b.WriteString(html.EscapeString(e.Gh))
-			b.WriteString(`?size=96" alt="" loading="lazy" onerror="this.setAttribute('data-failed','')" />`)
+			b.WriteString(` · <a href="https://github.com/` + html.EscapeString(url.PathEscape(e.Gh)))
+			b.WriteString(`" aria-label="` + name + ` on GitHub">GitHub</a>`)
 		}
-		b.WriteString(`</span><span class="meta"><span class="name">`)
-		b.WriteString(name)
-		b.WriteString(`</span><span class="host">`)
-		b.WriteString(html.EscapeString(host(e.Url)))
-		b.WriteString(`</span></span><span class="arrow">&rarr;</span></a>`)
-		if e.Gh != "" {
-			gh := html.EscapeString(e.Gh)
-			b.WriteString(`<a class="gh-link" href="https://github.com/`)
-			b.WriteString(gh)
-			b.WriteString(`" target="_blank" rel="noopener" aria-label="`)
-			b.WriteString(name)
-			b.WriteString(` on GitHub"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" width="16" height="16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>`)
-		}
-		b.WriteString(`</div>`)
+		b.WriteString("</span></li>\n")
 	}
 	return b.String()
 }
 
 func renderIndex(founders, members []WebringEntry) []byte {
-	out := strings.Replace(string(indexHTML), "<!--FOUNDERS-->", buildCards(founders), 1)
-	out = strings.Replace(out, "<!--MEMBERS-->", buildCards(members), 1)
+	out := strings.Replace(string(indexHTML), "<!--FOUNDERS-->", buildMembers(founders), 1)
+	out = strings.Replace(out, "<!--MEMBERS-->", buildMembers(members), 1)
 	out = strings.Replace(out, "<!--COUNT-->", fmt.Sprintf("%d members", len(founders)+len(members)), 1)
 	return []byte(out)
 }
@@ -154,42 +133,30 @@ func parsePost(data []byte) (BlogPost, error) {
 func renderBlogIndex(posts []BlogPost) []byte {
 	var b strings.Builder
 	for _, p := range posts {
-		href := "/blog/" + html.EscapeString(p.Slug)
-		rel := ""
+		href := "/blog/" + url.PathEscape(p.Slug)
 		if p.External != "" {
-			href = html.EscapeString(p.External)
-			rel = ` rel="noopener"`
+			href = p.External
 		}
-		b.WriteString(`<article class="post-card"><a href="`)
-		b.WriteString(href)
-		b.WriteString(`"`)
-		b.WriteString(rel)
-		b.WriteString(`><time datetime="`)
-		b.WriteString(html.EscapeString(p.Date))
-		b.WriteString(`">`)
-		b.WriteString(html.EscapeString(p.Date))
-		b.WriteString(`</time><h2>`)
-		b.WriteString(html.EscapeString(p.Title))
-		if p.External != "" {
-			b.WriteString(` <svg class="external-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="14" height="14"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`)
-		}
-		b.WriteString(`</h2></a></article>`)
+		b.WriteString(`<article><h2><a href="` + html.EscapeString(href) + `">`)
+		b.WriteString(html.EscapeString(p.Title) + `</a></h2>`)
+		b.WriteString(`<p class="article-date"><time datetime="` + html.EscapeString(p.Date) + `">`)
+		b.WriteString(html.EscapeString(p.Date) + `</time></p></article>`)
 	}
 	if len(posts) == 0 {
-		b.WriteString(`<p class="empty-state">no posts yet.</p>`)
+		b.WriteString(`<p>No updates yet.</p>`)
 	}
-	out := strings.Replace(string(blogHTML), "<!--POSTS-->", b.String(), 1)
-	return []byte(out)
+	return []byte(strings.Replace(string(blogHTML), "<!--POSTS-->", b.String(), 1))
 }
 
 func renderPostPage(p BlogPost) []byte {
-	out := strings.Replace(string(postHTML), "<!--TITLE-->", html.EscapeString(p.Title), 1)
-	out = strings.Replace(out, "<!--DATE-->", html.EscapeString(p.Date), 1)
-	out = strings.Replace(out, "<!--CONTENT-->", p.Content, 1)
-	return []byte(out)
+	return []byte(strings.NewReplacer(
+		"<!--TITLE-->", html.EscapeString(p.Title),
+		"<!--DATE-->", html.EscapeString(p.Date),
+		"<!--CONTENT-->", p.Content,
+	).Replace(string(postHTML)))
 }
 
-func main() {
+func newHandler() http.Handler {
 	var webring []WebringEntry
 	if err := json.Unmarshal(webringRaw, &webring); err != nil {
 		slog.Error("failed to unmarshal webring json file", "error", err)
@@ -254,13 +221,29 @@ func main() {
 		}
 	}
 
-	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+	mux := http.NewServeMux()
+	files := http.FileServer(http.FS(staticFS))
+	for _, path := range []string{"style.css", "webring.js", "assets/threadlocked-mark.png", "assets/badge-light.png", "assets/badge-dark.png"} {
+		mux.Handle("GET /"+path, files)
+	}
+	for _, path := range []string{"/webring", "/redirect", "/random"} {
+		mux.HandleFunc("OPTIONS "+path, func(w http.ResponseWriter, r *http.Request) {
+			setCorsHeaders(w)
+			w.WriteHeader(http.StatusNoContent)
+		})
+	}
+
+	mux.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
 		reqHost := r.Host
+		if hostname, _, err := net.SplitHostPort(reqHost); err == nil {
+			reqHost = hostname
+		}
+		reqHost = strings.TrimSuffix(strings.ToLower(reqHost), ".")
 
 		if strings.HasSuffix(reqHost, ".seggs.lol") && !slices.Contains(hostsToIgnore, reqHost) {
 			sub := strings.TrimSuffix(reqHost, ".seggs.lol")
 			for _, entry := range webring {
-				if entry.Name == sub {
+				if strings.EqualFold(entry.Name, sub) {
 					http.Redirect(w, r, entry.Url, http.StatusFound)
 					return
 				}
@@ -279,11 +262,11 @@ func main() {
 		w.Write(page)
 	})
 
-	http.HandleFunc("/webring", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("GET /webring", func(w http.ResponseWriter, r *http.Request) {
 		buildJsonResponse(w, http.StatusOK, webring)
 	})
 
-	http.HandleFunc("/redirect", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("GET /redirect", func(w http.ResponseWriter, r *http.Request) {
 		from := r.URL.Query().Get("from")
 		if from == "" {
 			buildJsonResponse(w, http.StatusBadRequest, map[string]string{
@@ -342,13 +325,17 @@ func main() {
 		http.Redirect(w, r, url, http.StatusFound)
 	})
 
-	http.HandleFunc("/random", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("GET /random", func(w http.ResponseWriter, r *http.Request) {
 		setCorsHeaders(w)
+		if len(webring) == 0 {
+			buildJsonResponse(w, http.StatusServiceUnavailable, map[string]string{"error": "the webring has no members yet"})
+			return
+		}
 		index := rand.Intn(len(webring))
 		http.Redirect(w, r, webring[index].Url, http.StatusFound)
 	})
 
-	http.HandleFunc("/blog/", func(w http.ResponseWriter, r *http.Request) {
+	mux.HandleFunc("GET /blog/", func(w http.ResponseWriter, r *http.Request) {
 		slug := strings.TrimPrefix(r.URL.Path, "/blog/")
 		slug = strings.Trim(slug, "/")
 		if slug == "" {
@@ -374,8 +361,7 @@ func main() {
 		w.Write(postPage)
 	})
 
-	workers.Serve(nil)
-	fmt.Println("server is up and running at :8080")
+	return mux
 }
 
 func setCorsHeaders(w http.ResponseWriter) {

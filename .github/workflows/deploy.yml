@@ -25,6 +25,8 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
+      - run: go test ./...
+
       - run: pnpm run build
 
       - run: pnpm run deploy
