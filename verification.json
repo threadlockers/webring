@@ -1,204 +1,204 @@
 {
-  "checked_at": "2026-12-20T09:24:17.096Z",
+  "checked_at": "2026-12-21T10:35:56.262Z",
   "sites": {
     "datavorous": {
       "url": "https://datavorous.com/",
       "status": "verified",
-      "checked_at": "2026-12-20T09:24:17.096Z",
-      "last_verified_at": "2026-12-20T09:24:17.096Z",
-      "valid_until": "2026-12-23T09:24:17.096Z",
+      "checked_at": "2026-12-21T10:35:56.262Z",
+      "last_verified_at": "2026-12-21T10:35:56.262Z",
+      "valid_until": "2026-12-24T10:35:56.262Z",
       "link": "https://ring.seggs.lol/"
     },
     "nisarga": {
       "url": "https://ni5arga.com/",
       "status": "missing",
-      "checked_at": "2026-12-20T09:24:17.096Z",
+      "checked_at": "2026-12-21T10:35:56.262Z",
       "detail": "No visible webring link on the homepage."
     },
     "shriram": {
       "url": "https://blogs.pwnedby.me/",
       "status": "verified",
-      "checked_at": "2026-12-20T09:24:17.096Z",
-      "last_verified_at": "2026-12-20T09:24:17.096Z",
-      "valid_until": "2026-12-23T09:24:17.096Z",
+      "checked_at": "2026-12-21T10:35:56.262Z",
+      "last_verified_at": "2026-12-21T10:35:56.262Z",
+      "valid_until": "2026-12-24T10:35:56.262Z",
       "link": "https://ring.seggs.lol/"
     },
     "nolawz": {
       "url": "https://nolawz.xyz/",
       "status": "verified",
-      "checked_at": "2026-12-20T09:24:17.096Z",
-      "last_verified_at": "2026-12-20T09:24:17.096Z",
-      "valid_until": "2026-12-23T09:24:17.096Z",
+      "checked_at": "2026-12-21T10:35:56.262Z",
+      "last_verified_at": "2026-12-21T10:35:56.262Z",
+      "valid_until": "2026-12-24T10:35:56.262Z",
       "link": "https://ring.seggs.lol/"
     },
     "epestr": {
       "url": "https://epestr.com/",
       "status": "verified",
-      "checked_at": "2026-12-20T09:24:17.096Z",
-      "last_verified_at": "2026-12-20T09:24:17.096Z",
-      "valid_until": "2026-12-23T09:24:17.096Z",
+      "checked_at": "2026-12-21T10:35:56.262Z",
+      "last_verified_at": "2026-12-21T10:35:56.262Z",
+      "valid_until": "2026-12-24T10:35:56.262Z",
       "link": "https://ring.seggs.lol/redirect?from=epestr&dir=prev"
     },
     "namish": {
       "url": "https://namishh.com/",
       "status": "verified",
-      "checked_at": "2026-12-20T09:24:17.096Z",
-      "last_verified_at": "2026-12-20T09:24:17.096Z",
-      "valid_until": "2026-12-23T09:24:17.096Z",
+      "checked_at": "2026-12-21T10:35:56.262Z",
+      "last_verified_at": "2026-12-21T10:35:56.262Z",
+      "valid_until": "2026-12-24T10:35:56.262Z",
       "link": "https://ring.seggs.lol/"
     },
     "shubham": {
       "url": "https://shoobham84.github.io/",
       "status": "verified",
-      "checked_at": "2026-12-20T09:24:17.096Z",
-      "last_verified_at": "2026-12-20T09:24:17.096Z",
-      "valid_until": "2026-12-23T09:24:17.096Z",
+      "checked_at": "2026-12-21T10:35:56.262Z",
+      "last_verified_at": "2026-12-21T10:35:56.262Z",
+      "valid_until": "2026-12-24T10:35:56.262Z",
       "link": "https://ring.seggs.lol/"
     },
     "moofin": {
       "url": "https://mooofin.github.io/portfolio/index.html",
       "status": "verified",
-      "checked_at": "2026-12-20T09:24:17.096Z",
-      "last_verified_at": "2026-12-20T09:24:17.096Z",
-      "valid_until": "2026-12-23T09:24:17.096Z",
+      "checked_at": "2026-12-21T10:35:56.262Z",
+      "last_verified_at": "2026-12-21T10:35:56.262Z",
+      "valid_until": "2026-12-24T10:35:56.262Z",
       "link": "https://ring.seggs.lol/"
     },
     "arnesh": {
       "url": "https://arneshbanerjee.dev/",
       "status": "verified",
-      "checked_at": "2026-12-20T09:24:17.096Z",
-      "last_verified_at": "2026-12-20T09:24:17.096Z",
-      "valid_until": "2026-12-23T09:24:17.096Z",
+      "checked_at": "2026-12-21T10:35:56.262Z",
+      "last_verified_at": "2026-12-21T10:35:56.262Z",
+      "valid_until": "2026-12-24T10:35:56.262Z",
       "link": "https://ring.seggs.lol/redirect?from=arnesh&dir=prev"
     },
     "anishfn": {
       "url": "https://www.anishfn.ink/",
       "status": "missing",
-      "checked_at": "2026-12-20T09:24:17.096Z",
+      "checked_at": "2026-12-21T10:35:56.262Z",
       "detail": "No visible webring link on the homepage."
     },
     "nexxel": {
       "url": "https://www.nexxel.dev/",
       "status": "missing",
-      "checked_at": "2026-12-20T09:24:17.096Z",
+      "checked_at": "2026-12-21T10:35:56.262Z",
       "detail": "No visible webring link on the homepage."
     },
     "de-engineer": {
       "url": "https://de-engineer.github.io/",
       "status": "missing",
-      "checked_at": "2026-12-20T09:24:17.096Z",
+      "checked_at": "2026-12-21T10:35:56.262Z",
       "detail": "No visible webring link on the homepage."
     },
     "rohith": {
       "url": "https://rohith.net/",
       "status": "verified",
-      "checked_at": "2026-12-20T09:24:17.096Z",
-      "last_verified_at": "2026-12-20T09:24:17.096Z",
-      "valid_until": "2026-12-23T09:24:17.096Z",
+      "checked_at": "2026-12-21T10:35:56.262Z",
+      "last_verified_at": "2026-12-21T10:35:56.262Z",
+      "valid_until": "2026-12-24T10:35:56.262Z",
       "link": "https://ring.seggs.lol/redirect?from=rohith&dir=prev"
     },
     "karansaini": {
       "url": "https://karansaini.com/",
       "status": "missing",
-      "checked_at": "2026-12-20T09:24:17.096Z",
+      "checked_at": "2026-12-21T10:35:56.262Z",
       "detail": "No visible webring link on the homepage."
     },
     "weptune": {
       "url": "https://www.weptune.dev/",
       "status": "missing",
-      "checked_at": "2026-12-20T09:24:17.096Z",
+      "checked_at": "2026-12-21T10:35:56.262Z",
       "detail": "No visible webring link on the homepage."
     },
     "zahintapadar": {
       "url": "https://zahintapadar.github.io/",
       "status": "verified",
-      "checked_at": "2026-12-20T09:24:17.096Z",
-      "last_verified_at": "2026-12-20T09:24:17.096Z",
-      "valid_until": "2026-12-23T09:24:17.096Z",
+      "checked_at": "2026-12-21T10:35:56.262Z",
+      "last_verified_at": "2026-12-21T10:35:56.262Z",
+      "valid_until": "2026-12-24T10:35:56.262Z",
       "link": "https://ring.seggs.lol/"
     },
     "mukesh": {
       "url": "https://mukesh.0xc84.fyi/",
       "status": "missing",
-      "checked_at": "2026-12-20T09:24:17.096Z",
+      "checked_at": "2026-12-21T10:35:56.262Z",
       "detail": "No visible webring link on the homepage."
     },
     "ayush": {
       "url": "https://ahhyoushh.github.io/",
       "status": "verified",
-      "checked_at": "2026-12-20T09:24:17.096Z",
-      "last_verified_at": "2026-12-20T09:24:17.096Z",
-      "valid_until": "2026-12-23T09:24:17.096Z",
+      "checked_at": "2026-12-21T10:35:56.262Z",
+      "last_verified_at": "2026-12-21T10:35:56.262Z",
+      "valid_until": "2026-12-24T10:35:56.262Z",
       "link": "https://ring.seggs.lol/redirect?from=ayush&dir=prev"
     },
     "rycerz": {
       "url": "https://rycerz.es/",
       "status": "missing",
-      "checked_at": "2026-12-20T09:24:17.096Z",
+      "checked_at": "2026-12-21T10:35:56.262Z",
       "detail": "No visible webring link on the homepage."
     },
     "ved-in": {
       "url": "https://ved-in.github.io/",
       "status": "verified",
-      "checked_at": "2026-12-20T09:24:17.096Z",
-      "last_verified_at": "2026-12-20T09:24:17.096Z",
-      "valid_until": "2026-12-23T09:24:17.096Z",
+      "checked_at": "2026-12-21T10:35:56.262Z",
+      "last_verified_at": "2026-12-21T10:35:56.262Z",
+      "valid_until": "2026-12-24T10:35:56.262Z",
       "link": "https://ring.seggs.lol/redirect?from=ved-in&dir=prev"
     },
     "angad": {
       "url": "https://angadbasandrai.github.io/",
       "status": "verified",
-      "checked_at": "2026-12-20T09:24:17.096Z",
-      "last_verified_at": "2026-12-20T09:24:17.096Z",
-      "valid_until": "2026-12-23T09:24:17.096Z",
+      "checked_at": "2026-12-21T10:35:56.262Z",
+      "last_verified_at": "2026-12-21T10:35:56.262Z",
+      "valid_until": "2026-12-24T10:35:56.262Z",
       "link": "https://ring.seggs.lol/redirect?from=angad&dir=prev"
     },
     "nematica": {
       "url": "https://nematica.weptune.dev/",
       "status": "missing",
-      "checked_at": "2026-12-20T09:24:17.096Z",
+      "checked_at": "2026-12-21T10:35:56.262Z",
       "detail": "No visible webring link on the homepage."
     },
     "sachinnchaudhary": {
       "url": "https://sachinnchaudhary.github.io/",
       "status": "missing",
-      "checked_at": "2026-12-20T09:24:17.096Z",
+      "checked_at": "2026-12-21T10:35:56.262Z",
       "detail": "No visible webring link on the homepage."
     },
     "vaibhaav": {
       "url": "https://vaibhaav.in/",
       "status": "missing",
-      "checked_at": "2026-12-20T09:24:17.096Z",
+      "checked_at": "2026-12-21T10:35:56.262Z",
       "detail": "No visible webring link on the homepage."
     },
     "zeeman": {
       "url": "https://abhigyan.dev/",
       "status": "verified",
-      "checked_at": "2026-12-20T09:24:17.096Z",
-      "last_verified_at": "2026-12-20T09:24:17.096Z",
-      "valid_until": "2026-12-23T09:24:17.096Z",
+      "checked_at": "2026-12-21T10:35:56.262Z",
+      "last_verified_at": "2026-12-21T10:35:56.262Z",
+      "valid_until": "2026-12-24T10:35:56.262Z",
       "link": "https://ring.seggs.lol/redirect?from=zeeman&dir=prev"
     },
     "sounddrill31": {
       "url": "https://sounddrill31.github.io/",
       "status": "missing",
-      "checked_at": "2026-12-20T09:24:17.096Z",
+      "checked_at": "2026-12-21T10:35:56.262Z",
       "detail": "No visible webring link on the homepage."
     },
     "syswraith": {
       "url": "https://syswraith.com/",
       "status": "verified",
-      "checked_at": "2026-12-20T09:24:17.096Z",
-      "last_verified_at": "2026-12-20T09:24:17.096Z",
-      "valid_until": "2026-12-23T09:24:17.096Z",
+      "checked_at": "2026-12-21T10:35:56.262Z",
+      "last_verified_at": "2026-12-21T10:35:56.262Z",
+      "valid_until": "2026-12-24T10:35:56.262Z",
       "link": "https://ring.seggs.lol/redirect?from=syswraith&dir=prev"
     },
     "rylen": {
       "url": "https://rylenanil.com/",
       "status": "verified",
-      "checked_at": "2026-12-20T09:24:17.096Z",
-      "last_verified_at": "2026-12-20T09:24:17.096Z",
-      "valid_until": "2026-12-23T09:24:17.096Z",
+      "checked_at": "2026-12-21T10:35:56.262Z",
+      "last_verified_at": "2026-12-21T10:35:56.262Z",
+      "valid_until": "2026-12-24T10:35:56.262Z",
       "link": "https://ring.seggs.lol/"
     }
   }
