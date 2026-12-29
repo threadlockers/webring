@@ -158,6 +158,26 @@ func TestPagesAndAssets(t *testing.T) {
 	}
 }
 
+func TestMemberIcons(t *testing.T) {
+	if got := favicon("https://no-icon.example/"); got != "/assets/favicons/link.svg" {
+		t.Errorf("unknown site: got %q, want the generic icon", got)
+	}
+	handler := newHandler()
+	index := request(handler, "GET", "/").Body.String()
+	for _, entry := range ringEntries(t) {
+		icon := favicon(entry.Url)
+		if !strings.Contains(index, `<a href="`+html.EscapeString(entry.Url)+`"><img class="link-icon" src="`+icon+`"`) {
+			t.Errorf("%s is listed without its icon", entry.Name)
+		}
+		if w := request(handler, "GET", icon); w.Code != http.StatusOK || !strings.HasPrefix(w.Header().Get("Content-Type"), "image/") {
+			t.Errorf("%s: got %d %q", icon, w.Code, w.Header().Get("Content-Type"))
+		}
+	}
+	if w := request(handler, "GET", "/assets/favicons/"); w.Code != http.StatusNotFound {
+		t.Errorf("icon directory listing: got %d instead of 404", w.Code)
+	}
+}
+
 func TestPostMetadataIsEscaped(t *testing.T) {
 	page := string(renderPostPage(BlogPost{
 		Title: `A <test> & "title"`, Date: `2026-12-16`, Content: `<p>Body</p>`,

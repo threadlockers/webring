@@ -98,7 +98,7 @@ func TestNavigationSkipsUnverifiedSites(t *testing.T) {
 		if !strings.Contains(index, `href="`+entry.Url+`"`) {
 			t.Errorf("site disappeared from the directory: %s", entry.Name)
 		}
-		marked := strings.Contains(index, `href="`+entry.Url+`">`+host(entry.Url)+`</a> <span class="ring-status">(ring link not updated)</span>`)
+		marked := strings.Contains(index, host(entry.Url)+`</a> <span class="ring-status">(ring link not updated)</span>`)
 		if want := entry.Name != "a" && entry.Name != "d"; marked != want {
 			t.Errorf("%s warning = %v, want %v", entry.Name, marked, want)
 		}
