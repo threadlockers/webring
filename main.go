@@ -12,6 +12,7 @@ import (
 	"net/http"
 	"net/url"
 	"os"
+	"path"
 	"slices"
 	"sort"
 	"strings"
@@ -66,12 +67,40 @@ func host(raw string) string {
 	return strings.TrimPrefix(u.Host, "www.")
 }
 
+// favicons maps a hostname to its file in assets/favicons, whatever the format.
+var favicons = loadFavicons()
+
+func loadFavicons() map[string]string {
+	files, err := staticFS.ReadDir("assets/favicons")
+	if err != nil {
+		slog.Error("failed to read favicons directory", "error", err)
+		os.Exit(1)
+	}
+	icons := make(map[string]string, len(files))
+	for _, f := range files {
+		icons[strings.TrimSuffix(f.Name(), path.Ext(f.Name()))] = f.Name()
+	}
+	return icons
+}
+
+// favicon returns the path of a site's icon, or of the generic link icon.
+func favicon(raw string) string {
+	if u, err := url.Parse(raw); err == nil {
+		if name, ok := favicons[strings.ToLower(u.Hostname())]; ok {
+			return "/assets/favicons/" + name
+		}
+	}
+	return "/assets/favicons/link.svg"
+}
+
 func buildMembers(entries []WebringEntry, checks map[string]Verification, now time.Time) string {
 	var b strings.Builder
 	for _, e := range entries {
 		name := html.EscapeString(e.Name)
 		b.WriteString(`<li data-name="` + name + `">`)
-		b.WriteString(`<a href="` + html.EscapeString(e.Url) + `">` + html.EscapeString(host(e.Url)) + `</a>`)
+		b.WriteString(`<a href="` + html.EscapeString(e.Url) + `">`)
+		b.WriteString(`<img class="link-icon" src="` + html.EscapeString(favicon(e.Url)) + `" width="16" height="16" alt="" loading="lazy" decoding="async">`)
+		b.WriteString(html.EscapeString(host(e.Url)) + `</a>`)
 		if !hasVerifiedRingLink(e, checks, now) {
 			b.WriteString(` <span class="ring-status">(ring link not updated)</span>`)
 		}
@@ -218,6 +247,9 @@ func handlerFor(webring []WebringEntry, checks map[string]Verification) http.Han
 	files := http.FileServer(http.FS(staticFS))
 	for _, path := range []string{"style.css", "webring.js", "assets/threadlocked-mark.png", "assets/badge-light.png", "assets/badge-dark.png"} {
 		mux.Handle("GET /"+path, files)
+	}
+	for _, name := range favicons {
+		mux.Handle("GET /assets/favicons/"+name, files)
 	}
 	for _, path := range []string{"/webring", "/webring/active", "/redirect", "/random"} {
 		mux.HandleFunc("OPTIONS "+path, func(w http.ResponseWriter, r *http.Request) {

@@ -27,6 +27,10 @@ Once your work is in the blogroll, append your site's entry to
 }
 ```
 
+To show your site's icon in the directory, add its favicon named after the
+hostname, such as `assets/favicons/your-site.com.ico`. Any image format works.
+Sites without one get a generic link icon.
+
 Once your site's backlink is verified, `https://<name>.seggs.lol` redirects to it.
 
 ## who participates in the ring?
